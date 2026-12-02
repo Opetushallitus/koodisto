@@ -29,7 +29,7 @@ import { IconWrapper } from '../IconWapper';
 import { debounce, uniqBy } from '../../utils';
 import { Paging } from './Paging';
 
-declare module '@tanstack/table-core' {
+declare module '@tanstack/react-table' {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars,@typescript-eslint/consistent-type-definitions
     interface ColumnMeta<TData extends RowData, TValue> {
         filterPlaceHolder?: MessageDescriptor;
