@@ -15,8 +15,9 @@ WORKDIR /build/koodisto-app
 
 RUN source "$NVM_DIR/nvm.sh" --no-use \
   && nvm use \
-  && npm ci \
-  && npm run build
+  && corepack enable \
+  && pnpm ci \
+  && pnpm run build
 
 WORKDIR /build
 COPY koodisto-service ./koodisto-service
