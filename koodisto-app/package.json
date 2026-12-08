@@ -8,6 +8,7 @@
         "@tanstack/react-table": "8.21.3",
         "axios": "1.21.1",
         "date-fns": "4.4.0",
+        "intl-messageformat": "12.2.0",
         "jotai": "1.13.1",
         "papaparse": "5.7.1",
         "react": "18.3.1",
@@ -53,13 +54,13 @@
         "webpack-dev-server": "6.1.0"
     },
     "scripts": {
-        "start": "NODE_ENV=development npx webpack serve",
-        "mock-api": "npm --prefix ./mock-api run mock-api",
-        "build": "GENERATE_SOURCEMAP=false NODE_ENV=production npx webpack --mode production",
+        "start": "NODE_ENV=development pnpm exec webpack serve",
+        "mock-api": "pnpm --filter mock-api run mock-api",
+        "build": "GENERATE_SOURCEMAP=false NODE_ENV=production pnpm exec webpack --mode production",
         "test": "node --import tsx --test ./src/**/*.test.ts",
         "lint": "eslint -c eslint.config.mjs",
-        "playwright": "PLAYWRIGHT=true concurrently -s first -k 'npm run mock-api' 'npm run start' 'sleep 5 && npx playwright test'",
-        "playwright:install": "playwright install-deps && playwright install chromium && npm --prefix mock-api ci"
+        "playwright": "PLAYWRIGHT=true pnpm exec concurrently -s first -k 'pnpm run mock-api' 'pnpm run start' 'sleep 5 && pnpm exec playwright test'",
+        "playwright:install": "playwright install-deps && playwright install chromium"
     },
     "browserslist": {
         "production": [
@@ -72,5 +73,6 @@
             "last 1 firefox version",
             "last 1 safari version"
         ]
-    }
+    },
+    "packageManager": "pnpm@12.21.0"
 }
