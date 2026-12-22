@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import ForkTsCheckerWebpackPlugin from 'fork-ts-checker-webpack-plugin';
+import MinimizerPlugin from "minimizer-webpack-plugin";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -26,6 +27,14 @@ export default {
     bail: isProduction,
     stats: 'errors-warnings',
     devtool: isProduction ? (shouldUseSourceMap ? 'source-map' : false) : 'cheap-module-source-map',
+    optimization: {
+        minimizer: [
+            new MinimizerPlugin({
+                minify: MinimizerPlugin.terserMinify,
+                minimizerOptions: { compress: { passes: 2 } },
+            }),
+        ],
+    },
     devServer: {
         client: {
             overlay: {
