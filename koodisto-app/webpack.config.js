@@ -15,7 +15,7 @@ const imageInlineSizeLimit = Number(process.env.IMAGE_INLINE_SIZE_LIMIT || 10000
 
 const createProxy = (target, context) => ({ target, context, changeOrigin: true });
 
-const mockApiProxy = createProxy('http://localhost:9000', [
+const mockApiProxy = createProxy('http://localhost:9001', [
     '/kayttooikeus-service',
     '/organisaatio-service',
     '/lokalisointi',
