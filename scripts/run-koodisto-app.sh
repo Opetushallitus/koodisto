@@ -6,8 +6,8 @@ function main {
   init_nodejs
 
   cd "${repo}/koodisto-app"
-  npm_ci_if_needed
-  npm run start
+  pnpm_ci
+  pnpm run start
 }
 
 main "$@"

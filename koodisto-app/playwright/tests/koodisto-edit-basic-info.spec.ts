@@ -50,11 +50,11 @@ test('The Koodisto Edit page', async ({ page }) => {
             },
             kuntaKoodisto
         );
-        await page.locator('div[id="organisaatioOid"] input[type=text]').fill('ope', { force: true });
-        await page.getByText('Opetushall').click();
+        await page.locator('div[id="organisaatioOid"] input[type=text]').fill('ope');
+        await page.getByRole('option', { name: /^Opetushallitus/ }).click();
 
-        await page.locator('div[id="koodistoRyhmaUri"] input[type=text]').fill('Va', { force: true });
-        await page.getByText('Varda').click();
+        await page.locator('div[id="koodistoRyhmaUri"] input[type=text]').fill('Va');
+        await page.getByRole('option', { name: 'Varda' }).click();
         await page.locator('button[name="KOODISTO_TALLENNA"]').click();
         await expect(page.getByText('Tallennettiin koodisto uri:lla kunta').first()).toBeVisible();
     });

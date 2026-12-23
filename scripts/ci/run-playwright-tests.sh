@@ -8,10 +8,10 @@ function main {
   cd "${repo}/koodisto-app"
 
   init_nodejs
-  npm_ci_if_needed
+  pnpm_ci
 
-  npm run playwright:install
-  CI=true npm run playwright
+  pnpm run playwright:install
+  CI=true pnpm run playwright
 }
 
 main "$@"

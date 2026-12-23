@@ -12,12 +12,12 @@ function run_prettier_check {
   init_nodejs
 
   cd "$repo/infra"
-  npm_ci_if_needed
-  npx prettier . --check
+  pnpm_ci
+  pnpm exec prettier . --check --ignore-path="$repo/.gitignore" --ignore-path="$repo/.prettierignore"
 
   cd "$repo/koodisto-app"
-  npm_ci_if_needed
-  npm run lint
+  pnpm_ci
+  pnpm run lint
 }
 
 main "$@"
