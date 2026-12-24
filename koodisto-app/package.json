@@ -52,7 +52,7 @@
         "typescript-eslint": "8.72.2",
         "webpack": "5.114.1",
         "webpack-cli": "7.3.3",
-        "webpack-dev-server": "6.1.0"
+        "webpack-dev-server": "6.4.1"
     },
     "scripts": {
         "start": "NODE_ENV=development pnpm exec webpack serve",
