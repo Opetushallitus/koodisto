@@ -50,7 +50,7 @@
         "tsx": "4.23.16",
         "typescript": "6.0.3",
         "typescript-eslint": "8.72.2",
-        "webpack": "5.114.1",
+        "webpack": "5.114.3",
         "webpack-cli": "7.3.3",
         "webpack-dev-server": "6.1.0"
     },
