@@ -13,6 +13,7 @@ import * as s3 from "aws-cdk-lib/aws-s3";
 import * as sns_subscriptions from "aws-cdk-lib/aws-sns-subscriptions";
 import * as sns from "aws-cdk-lib/aws-sns";
 import * as ecs from "aws-cdk-lib/aws-ecs";
+import * as cloudwatch from "aws-cdk-lib/aws-cloudwatch";
 import * as ec2 from "aws-cdk-lib/aws-ec2";
 import * as rds from "aws-cdk-lib/aws-rds";
 import * as elasticloadbalancingv2 from "aws-cdk-lib/aws-elasticloadbalancingv2";
@@ -275,11 +276,18 @@ class ApplicationStack extends cdk.Stack {
         minCapacity: config.minCapacity,
         maxCapacity: config.maxCapacity,
       });
-      scaling.scaleOnMetric("ServiceCpuScaling", {
-        metric: service.metricCpuUtilization(),
+      const firstScaleOutStep = 50;
+      scaling.scaleOnMetric("ServiceCpuAndMemoryScaling", {
+        metric: new cloudwatch.MathExpression({
+          expression: `MAX([cpu, IF(memory >= 60, ${firstScaleOutStep}, 0)])`,
+          usingMetrics: {
+            cpu: service.metricCpuUtilization(),
+            memory: service.metricMemoryUtilization(),
+          },
+        }),
         scalingSteps: [
           { upper: 15, change: -1 },
-          { lower: 50, change: +1 },
+          { lower: firstScaleOutStep, change: +1 },
           { lower: 65, change: +2 },
           { lower: 80, change: +3 },
         ],
