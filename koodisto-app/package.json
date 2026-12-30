@@ -14,7 +14,7 @@
         "react": "18.3.1",
         "react-accessible-accordion": "5.0.1",
         "react-dom": "18.3.1",
-        "react-hook-form": "7.92.0",
+        "react-hook-form": "7.94.0",
         "react-intl": "12.1.8",
         "react-notifications-component": "4.0.1",
         "react-router-dom": "7.18.7",
